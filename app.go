@@ -12,10 +12,15 @@ func Run(args []string) int{
 		PrintHelp()
 		return  0
 	}
+
 	if len(args) != 3 {
 		PrintHelp()
 		return 1
 	}
+
+	inputFile := strings.TrimSpace(args[0])
+	outputFile := strings.TrimSpace(args[1])
+	airportFile := strings.TrimSpace(args[2])
 
 	return 0
 }
