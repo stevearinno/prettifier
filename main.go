@@ -9,7 +9,7 @@ func main(){
 
 	args := os.Args
 
-	code := Run(args[1:])
+	code := run(args[1:])
 
 	os.Exit(code)
 
