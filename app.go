@@ -19,7 +19,7 @@ func run(args []string) int{
 	}
 
 	inputFile := strings.TrimSpace(args[0])
-	// outputFile := strings.TrimSpace(args[1])
+	outputFile := strings.TrimSpace(args[1])
 	airportFile := strings.TrimSpace(args[2])
 
 	// checks if both input file and airport file exist
@@ -32,6 +32,9 @@ func run(args []string) int{
 		printerror(4)
 		return 1
 	}
+
+	generateoutput(inputFile, outputFile, airportFile)
+
 
 	return 0
 }
@@ -53,6 +56,8 @@ func printerror (argNo int) {
 	error2 := "Airport lookup not found.\n"
 	error3 := "Airport lookup malformed.\n"
 	error4 := "Airport file not found.\n"
+	error5 := "Output file error.\n"
+	error6 := "Error in writing to output file.\n"
 
 	var errMessage string
 
@@ -65,6 +70,10 @@ func printerror (argNo int) {
 		errMessage = error3
 	case 4:
 		errMessage = error4
+	case 5:
+		errMessage = error5
+	case 6:
+		errMessage = error6
 	}
 
 	os.Stderr.WriteString(errMessage)
