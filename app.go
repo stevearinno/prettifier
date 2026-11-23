@@ -58,6 +58,7 @@ func printerror (argNo int) {
 	error4 := "Airport file not found.\n"
 	error5 := "Output file error.\n"
 	error6 := "Error in writing to output file.\n"
+	error7 := "Error in reading to csv file.\n"
 
 	var errMessage string
 
@@ -74,6 +75,8 @@ func printerror (argNo int) {
 		errMessage = error5
 	case 6:
 		errMessage = error6
+	case 7:
+		errMessage = error7
 	}
 
 	os.Stderr.WriteString(errMessage)

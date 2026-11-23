@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 	"bufio"
-	// "strings"
+	"strings"
 )
 
 func generateoutput(inputFile, outputFile, airportFile string) int {
@@ -26,7 +26,7 @@ func generateoutput(inputFile, outputFile, airportFile string) int {
 	var isBlankBefore bool = false
 
 	for scanner.Scan() {
-		line := scanner.Text()
+		line := strings.TrimSpace(scanner.Text())
 
 		// skips if the current line is blank and the previous line is also blank
 		if len(line) == 0 {
@@ -38,7 +38,7 @@ func generateoutput(inputFile, outputFile, airportFile string) int {
 			}
 		}
 
-		line = line
+		isAirportTimeRow()	
 
 		// writes to output file
 		_, err := outFile.WriteString(line + "\n")
@@ -47,11 +47,24 @@ func generateoutput(inputFile, outputFile, airportFile string) int {
 			return 1
 		}
 		
-
-
-
 	}
 	return 0
+
+
+}
+
+func isAirportTimeRow(line string) bool {
+	m := map[string]string{
+		"strIATA" := " #",
+		"strICAO" := " ##",
+		"strDate" := " D(",
+		"strTime12" := " T12(",
+		"strTime24" := " T24(",
+	}
+	
+	for _, val := range m {
+		return strings.Contains(line, val)
+	}
 
 
 }
