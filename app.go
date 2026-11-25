@@ -9,12 +9,12 @@ import (
 func run(args []string) int{
 
 	if len(args) == 1 && strings.TrimSpace(args[0]) == "-h" {
-		printhelp(1)
+		printHelp(1)
 		return  0
 	}
 
 	if len(args) != 3 {
-		printhelp(2)
+		printHelp(2)
 		return 1
 	}
 
@@ -23,23 +23,25 @@ func run(args []string) int{
 	airportFile := strings.TrimSpace(args[2])
 
 	// checks if both input file and airport file exist
-	if isnotfileexist(inputFile) {
+	if isNotFileExist(inputFile) {
 		printerror(1)
 		return 1
 	}
 
-	if isnotfileexist(airportFile) {
+	if isNotFileExist(airportFile) {
 		printerror(4)
 		return 1
 	}
 
-	generateoutput(inputFile, outputFile, airportFile)
+	
+
+	// generateoutput(inputFile, outputFile, airportFile)
 
 
 	return 0
 }
 
-func printhelp(helpNo int) {
+func printHelp(helpNo int) {
 	helpString := "itinerary usage:\ngo run . ./input.txt ./output.txt ./airport-lookup.csv\n"
 
 	switch helpNo {
@@ -50,7 +52,7 @@ func printhelp(helpNo int) {
 	}
 }
 
-func printerror (argNo int) {
+func printError (argNo int) {
 
 	error1 := "Input not found.\n"
 	error2 := "Airport lookup not found.\n"
@@ -82,7 +84,7 @@ func printerror (argNo int) {
 	os.Stderr.WriteString(errMessage)
 }
 
-func isnotfileexist (filePath string) bool {
+func isNotFileExist (filePath string) bool {
 	_, error := os.Stat(filePath)
 
 	return error != nil
