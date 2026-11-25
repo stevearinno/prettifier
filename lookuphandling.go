@@ -5,7 +5,6 @@ import (
 	"errors"
 	"io"
 	"os"
-	"strings"
 )
 
 type AirportInfo struct {
@@ -19,7 +18,7 @@ func createAirportMap(airportFile string) (map[string]AirportInfo, error) {
 	AirportList := make(map[string]AirportInfo)
 
 	// opens airport info csv file
-	airFile, csvFileError := os.Open(airportFile)
+	airFile, csvFileError := os.Open("./" + airportFile)
 	if csvFileError != nil {
 		return AirportList, csvFileError
 	}
@@ -29,6 +28,7 @@ func createAirportMap(airportFile string) (map[string]AirportInfo, error) {
 
 	nameIdx, munIdx, coordIdx, icaoIdx, iataIdx := -1, -1, -1, -1, -1
 	var fName, fMuni, fICAO, fIATA, fCoord string
+	rowNo := 0
 
 	for {
 		row, csvRowErr := csvReader.Read()
@@ -40,15 +40,14 @@ func createAirportMap(airportFile string) (map[string]AirportInfo, error) {
 		}
 
 		// splits the row into fields
-		fields := strings.Split(fields, ",")
-		if len(fields) != 6 {
+		if len(row) != 6 {
 			return AirportList, errors.New("malformed list")
 		}
 
 		// choose to which fields correlate with structure value
-		if row == 0 {
+		if rowNo == 0 {
 
-			for i, val := range fields {
+			for i, val := range row {
 				switch val {
 				case "name":
 					nameIdx = i
@@ -62,19 +61,23 @@ func createAirportMap(airportFile string) (map[string]AirportInfo, error) {
 					iataIdx = i
 				}
 			}
+			rowNo++
+			continue
 		}
 
-		fName = fields[nameIdx]
-		fMuni = fields[munIdx]
-		fICAO = fields[icaoIdx]
-		fIATA = fields[iataIdx]
-		fCoord = fields[coordIdx]
+		fName = row[nameIdx]
+		fMuni = row[munIdx]
+		fICAO = row[icaoIdx]
+		fIATA = row[iataIdx]
+		fCoord = row[coordIdx]
 
 		// assigns the corresponding fields to AirportInfo data
 		AirportList["#"+fIATA] = AirportInfo{fName, fMuni, fCoord}
 		AirportList["##"+fICAO] = AirportInfo{fName, fMuni, fCoord}
 		AirportList["*#"+fIATA] = AirportInfo{fName, fMuni, fCoord}
 		AirportList["*#"+fICAO] = AirportInfo{fName, fMuni, fCoord}
+
+		rowNo++
 
 	}
 
