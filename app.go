@@ -2,15 +2,15 @@ package main
 
 import (
 	// "errors"
-	"strings"
 	"os"
+	"strings"
 )
 
-func run(args []string) int{
+func run(args []string) int {
 
 	if len(args) == 1 && strings.TrimSpace(args[0]) == "-h" {
 		printHelp(1)
-		return  0
+		return 0
 	}
 
 	if len(args) != 3 {
@@ -24,19 +24,16 @@ func run(args []string) int{
 
 	// checks if both input file and airport file exist
 	if isNotFileExist(inputFile) {
-		printerror(1)
+		printError(1)
 		return 1
 	}
 
 	if isNotFileExist(airportFile) {
-		printerror(4)
+		printError(4)
 		return 1
 	}
 
-	
-
 	// generateoutput(inputFile, outputFile, airportFile)
-
 
 	return 0
 }
@@ -52,7 +49,7 @@ func printHelp(helpNo int) {
 	}
 }
 
-func printError (argNo int) {
+func printError(argNo int) {
 
 	error1 := "Input not found.\n"
 	error2 := "Airport lookup not found.\n"
@@ -84,7 +81,7 @@ func printError (argNo int) {
 	os.Stderr.WriteString(errMessage)
 }
 
-func isNotFileExist (filePath string) bool {
+func isNotFileExist(filePath string) bool {
 	_, error := os.Stat(filePath)
 
 	return error != nil
