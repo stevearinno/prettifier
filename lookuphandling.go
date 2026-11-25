@@ -1,19 +1,20 @@
 package main
 
 import (
-	"regex"
-	"strings"
-	"io"
+	"encoding/csv"
 	"errors"
+	"io"
+	"os"
+	"strings"
 )
 
 type AirportInfo struct {
-	name string
+	name         string
 	municipality string
-	coordinates string
+	coordinates  string
 }
 
-func createAirportMap (airportFile string) (map[string]AirportInfo, error) {
+func createAirportMap(airportFile string) (map[string]AirportInfo, error) {
 
 	AirportList := make(map[string]AirportInfo)
 
@@ -70,10 +71,10 @@ func createAirportMap (airportFile string) (map[string]AirportInfo, error) {
 		fCoord = fields[coordIdx]
 
 		// assigns the corresponding fields to AirportInfo data
-		AirportList["#"+fIATA] = {fName, fMuni, fCoord}
-		AirportList["##"+fICAO] = {fName, fMuni, fCoord}
-		AirportList["*#"+fIATA] = {fName, fMuni, fCoord}
-		AirportList["*#"+fICAO] = {fName, fMuni, fCoord}
+		AirportList["#"+fIATA] = AirportInfo{fName, fMuni, fCoord}
+		AirportList["##"+fICAO] = AirportInfo{fName, fMuni, fCoord}
+		AirportList["*#"+fIATA] = AirportInfo{fName, fMuni, fCoord}
+		AirportList["*#"+fICAO] = AirportInfo{fName, fMuni, fCoord}
 
 	}
 
