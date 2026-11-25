@@ -5,6 +5,7 @@ import (
 	"errors"
 	"io"
 	"os"
+	"strings"
 )
 
 type AirportInfo struct {
@@ -59,6 +60,8 @@ func createAirportMap(airportFile string) (map[string]AirportInfo, error) {
 					icaoIdx = i
 				case "iata_code":
 					iataIdx = i
+				default:
+					return AirportList, errors.New("malformed list")
 				}
 			}
 			rowNo++
@@ -70,6 +73,11 @@ func createAirportMap(airportFile string) (map[string]AirportInfo, error) {
 		fICAO = row[icaoIdx]
 		fIATA = row[iataIdx]
 		fCoord = row[coordIdx]
+
+		// checks if some fields are empty
+		if strings.TrimSpace(fName) == "" || strings.TrimSpace(fMuni) == "" || strings.TrimSpace(fICAO) == "" || strings.TrimSpace(fIATA) == "" || strings.TrimSpace(fCoord) == "" {
+			return AirportList, errors.New("malformed list")
+		}
 
 		// assigns the corresponding fields to AirportInfo data
 		AirportList["#"+fIATA] = AirportInfo{fName, fMuni, fCoord}
