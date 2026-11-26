@@ -33,7 +33,7 @@ func run(args []string) int {
 		return 1
 	}
 
-	// generateoutput(inputFile, outputFile, airportFile)
+	airportInfoMap := createAirportMap(airportFile)
 
 	return 0
 }
