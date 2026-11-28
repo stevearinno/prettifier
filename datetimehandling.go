@@ -1,36 +1,50 @@
 package main
 
 import (
-	"regexep"
-	"strings"
+	"regexp"
 	"time"
 )
 
 var dateTimeInFmt = regexp.MustCompile(`(D|T12|T24)\((\d.*)\)`)
 
-func convertDateTime(input string) (string){
+const inputLayout = "2006-01-02T15:04Z07:00"
 
-	formatsMap := map[string]string {
-		"D": "02 Jan 2006",
-		"T12": "15:04"
-		"T24": "03:04PM"
+func convertDateTime(input string) string {
+
+	formatsMap := map[string]string{
+		"D":   "02 Jan 2006",
+		"T12": "03:04PM",
+		"T24": "15:04",
 	}
 
-	dateTimeFields := dateTimeInFmt.FindStringSubMatch(input)
+	dateTimeFields := dateTimeInFmt.FindStringSubmatch(input)
+
+	if len(dateTimeFields) != 3 {
+		return input
+	}
 
 	indicator := dateTimeFields[1]
 	dateTime := dateTimeFields[2]
 
-	if indicator == "D" {
-		return dateTime.Format(formatsMap[indicator])
+	layout, ok := formatsMap[indicator]
+	if !ok {
+		return input
 	}
 
-	parsedTime := time.Parse("2006-01-02T15:04Z07:00", dateTime)
+	parsedTime, err := time.Parse(inputLayout, dateTime)
 
-	time := parsedTime.Format(formatsMap[indicator])
+	if err != nil {
+		return input
+	}
+
+	if indicator == "D" {
+		return parsedTime.Format(layout)
+	}
+
+	time := parsedTime.Format(layout)
 	timeZone := parsedTime.Format("-07:00")
 
 	// how about if the format is wrong?
-	return time + " (" + time + timeZone + ")"
+	return time + " (" + timeZone + ")"
 
 }
