@@ -20,14 +20,8 @@ func run(args []string) int {
 	}
 
 	inputFile := strings.TrimSpace(args[0])
-	// outputFile := strings.TrimSpace(args[1])
+	outputFile := strings.TrimSpace(args[1])
 	airportFile := strings.TrimSpace(args[2])
-
-	// checks if both input file and airport file exist
-	// if isNotFileExist(inputFile) {
-	// 	printError(1)
-	// 	return 1
-	// }
 
 	if isNotFileExist(airportFile) {
 		printError(4)
@@ -47,6 +41,11 @@ func run(args []string) int {
 	inputString = extraLineConvert(inputString)
 	inputString = locateDateTime(inputString)
 	inputString = locateAirportCode(inputString, airportInfoMap)
+
+	err = writeFile(outputFile, inputString)
+	if err != nil {
+		return 1
+	}
 
 	fmt.Println(inputString)
 
