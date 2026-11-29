@@ -10,6 +10,9 @@ var dateTimeInFmt = regexp.MustCompile(`(D|T12|T24)\((\d.*)\)`)
 
 const inputLayout = "2006-01-02T15:04Z07:00"
 
+// Converts the date and time format from ISO 8601 to human readable format.
+// It support D (dates), T12 and T24 for 12h- and 24h- format.
+// It returns the user-friendly dates and time formats.
 func DateTime(input string) string {
 
 	dateTimeList := dateTimeInFmt.FindAllString(input, -1)
