@@ -14,7 +14,7 @@ type AirportInfo struct {
 	coordinates  string
 }
 
-func CreateAirportMap(airportFile string) (map[string]AirportInfo, error) {
+func AirportMap(airportFile string) (map[string]AirportInfo, error) {
 
 	AirportList := make(map[string]AirportInfo)
 

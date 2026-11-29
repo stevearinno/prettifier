@@ -30,7 +30,7 @@ func run(args []string) int {
 		return 1
 	}
 
-	airportInfoMap, err := converter.CreateAirportMap(airportFile)
+	airportInfoMap, err := converter.AirportMap(airportFile)
 	if err != nil {
 		handler.Error(3)
 		return 1
