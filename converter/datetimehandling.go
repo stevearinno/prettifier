@@ -1,3 +1,10 @@
+/*
+Package converter implements conversion of:
+1. date/time (from ISO 8601 to human readable format)
+2. airport codes to either airport name or municipality
+3. redundant blank lines to one blank line
+4. csv file of airport information/data to map data structure
+*/
 package converter
 
 import (
@@ -6,8 +13,10 @@ import (
 	"time"
 )
 
+// dateTimeInFmt is the date and time input format used to identify the desired format.
 var dateTimeInFmt = regexp.MustCompile(`(D|T12|T24)\((\d.*)\)`)
 
+// inputLayout is the standard layout to be recognized by the time standard function.
 const inputLayout = "2006-01-02T15:04Z07:00"
 
 // Converts the date and time format from ISO 8601 to human readable format.

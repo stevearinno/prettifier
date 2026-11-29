@@ -5,8 +5,12 @@ import (
 	"strings"
 )
 
+// extraLineInFmt is the format of the forbidden amount of blank lines
+// which needs to be reduced.
 var extraLineInFmt = regexp.MustCompile(`\n{3,}`)
 
+// extraLineInFmt is the format of the forbidden amount of blank lines
+// which appears in the beginning of the text.
 var extraLineInFmt2 = regexp.MustCompile(`^\n{2}`)
 
 func ExtraLine(text string) string {
