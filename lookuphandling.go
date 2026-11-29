@@ -60,6 +60,8 @@ func createAirportMap(airportFile string) (map[string]AirportInfo, error) {
 					icaoIdx = i
 				case "iata_code":
 					iataIdx = i
+				case "iso_country":
+					continue
 				default:
 					return AirportList, errors.New("malformed list")
 				}
