@@ -13,17 +13,17 @@ const inputLayout = "2006-01-02T15:04Z07:00"
 // Converts the date and time format from ISO 8601 to human readable format.
 // It support D (dates), T12 and T24 for 12h- and 24h- format.
 // It returns the user-friendly dates and time formats.
-func DateTime(s string) string {
+func DateTime(text string) string {
 
-	dateTimeList := dateTimeInFmt.FindAllString(s, -1)
+	dateTimeList := dateTimeInFmt.FindAllString(text, -1)
 
 	for _, val := range dateTimeList {
 		dateTime := dateTimeFormatter(val)
-		s = strings.ReplaceAll(s, val, dateTime)
+		text = strings.ReplaceAll(text, val, dateTime)
 
 	}
 
-	return s
+	return text
 }
 
 func dateTimeFormatter(s string) string {

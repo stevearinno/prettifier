@@ -9,13 +9,13 @@ var extraLineInFmt = regexp.MustCompile(`\n{3,}`)
 
 var extraLineInFmt2 = regexp.MustCompile(`^\n{2}`)
 
-func ExtraLine(input string) string {
-	input = strings.ReplaceAll(input, "\v", "\n")
-	input = strings.ReplaceAll(input, "\f", "\n")
-	input = strings.ReplaceAll(input, "\r", "\n")
+func ExtraLine(text string) string {
+	text = strings.ReplaceAll(text, "\v", "\n")
+	text = strings.ReplaceAll(text, "\f", "\n")
+	text = strings.ReplaceAll(text, "\r", "\n")
 
-	input = extraLineInFmt.ReplaceAllString(input, "\n\n")
-	input = extraLineInFmt2.ReplaceAllString(input, "")
+	text = extraLineInFmt.ReplaceAllString(text, "\n\n")
+	text = extraLineInFmt2.ReplaceAllString(text, "")
 
-	return input
+	return text
 }
