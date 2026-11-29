@@ -1,4 +1,4 @@
-package main
+package converter
 
 import (
 	"encoding/csv"
@@ -14,7 +14,7 @@ type AirportInfo struct {
 	coordinates  string
 }
 
-func createAirportMap(airportFile string) (map[string]AirportInfo, error) {
+func CreateAirportMap(airportFile string) (map[string]AirportInfo, error) {
 
 	AirportList := make(map[string]AirportInfo)
 

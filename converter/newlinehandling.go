@@ -1,4 +1,4 @@
-package main
+package converter
 
 import (
 	"regexp"
@@ -9,7 +9,7 @@ var extraLineInFmt = regexp.MustCompile(`\n{3,}`)
 
 var extraLineInFmt2 = regexp.MustCompile(`^\n{2}`)
 
-func extraLineConvert(input string) string {
+func ExtraLine(input string) string {
 	input = strings.ReplaceAll(input, "\v", "\n")
 	input = strings.ReplaceAll(input, "\f", "\n")
 	input = strings.ReplaceAll(input, "\r", "\n")

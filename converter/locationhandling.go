@@ -1,4 +1,4 @@
-package main
+package converter
 
 import (
 	"regexp"
@@ -7,13 +7,13 @@ import (
 
 var aiportInFmt = regexp.MustCompile(`\*?#[A-Za-z0-9]{3}\b|\*?##[A-Za-z0-9]{4}\b`)
 
-func locateAirportCode(input string, airportInfoMap map[string]AirportInfo) string {
+func Location(input string, airportInfoMap map[string]AirportInfo) string {
 	codeList := aiportInFmt.FindAllString(input, -1)
 
 	for _, val := range codeList {
 		_, exist := airportInfoMap[val]
 		if exist {
-			location := convertLocation(val, airportInfoMap)
+			location := locationFormatter(val, airportInfoMap)
 			input = strings.ReplaceAll(input, val, location)
 		}
 	}
@@ -21,7 +21,7 @@ func locateAirportCode(input string, airportInfoMap map[string]AirportInfo) stri
 	return input
 }
 
-func convertLocation(input string, airportInfoMap map[string]AirportInfo) string {
+func locationFormatter(input string, airportInfoMap map[string]AirportInfo) string {
 
 	if airportInfoMap == nil {
 		return input

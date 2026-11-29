@@ -1,17 +1,17 @@
-package main
+package handler
 
 import (
 	"io"
 	"os"
 )
 
-func readInputString(inputFile string) (string, error) {
+func InputFile(inputFile string) (string, error) {
 
 	var inputStr string
 
 	inFile, err := os.Open(inputFile)
 	if err != nil {
-		printError(1)
+		Error(1)
 		return inputStr, err
 	}
 	defer inFile.Close()
@@ -19,7 +19,7 @@ func readInputString(inputFile string) (string, error) {
 	inputByte, err := io.ReadAll(inFile)
 
 	if err != nil {
-		printError(8)
+		Error(8)
 		return inputStr, err
 	}
 
@@ -28,11 +28,11 @@ func readInputString(inputFile string) (string, error) {
 
 }
 
-func writeFile(outputFile, input string) error {
+func OutputFile(outputFile, input string) error {
 
 	err := os.WriteFile(outputFile, []byte(input), 0644)
 	if err != nil {
-		printError(5)
+		Error(5)
 		return err
 	}
 	return err
