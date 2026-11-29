@@ -40,16 +40,17 @@ func run(args []string) int {
 	if err != nil {
 		return 1
 	}
-	inputString = converter.ExtraLine(inputString)
-	inputString = converter.DateTime(inputString)
-	inputString = converter.Location(inputString, airportInfoMap)
 
-	err = handler.OutputFile(outputFile, inputString)
+	outputString := converter.ExtraLine(inputString)
+	outputString = converter.DateTime(outputString)
+	outputString = converter.Location(outputString, airportInfoMap)
+
+	err = handler.OutputFile(outputFile, outputString)
 	if err != nil {
 		return 1
 	}
 
-	fmt.Println(inputString)
+	fmt.Println(outputString)
 
 	return 0
 }
