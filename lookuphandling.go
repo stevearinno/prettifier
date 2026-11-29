@@ -83,7 +83,7 @@ func createAirportMap(airportFile string) (map[string]AirportInfo, error) {
 		AirportList["#"+fIATA] = AirportInfo{fName, fMuni, fCoord}
 		AirportList["##"+fICAO] = AirportInfo{fName, fMuni, fCoord}
 		AirportList["*#"+fIATA] = AirportInfo{fName, fMuni, fCoord}
-		AirportList["*#"+fICAO] = AirportInfo{fName, fMuni, fCoord}
+		AirportList["*##"+fICAO] = AirportInfo{fName, fMuni, fCoord}
 
 		rowNo++
 
