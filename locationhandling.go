@@ -14,7 +14,7 @@ func locateAirportCode(input string, airportInfoMap map[string]AirportInfo) stri
 		_, exist := airportInfoMap[val]
 		if exist {
 			location := convertLocation(val, airportInfoMap)
-			strings.ReplaceAll(input, val, location)
+			input = strings.ReplaceAll(input, val, location)
 		}
 	}
 
