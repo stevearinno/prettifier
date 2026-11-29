@@ -27,3 +27,14 @@ func readInputString(inputFile string) (string, error) {
 	return inputStr, err
 
 }
+
+func writeFile(outputFile, input string) error {
+
+	err := os.WriteFile(outputFile, []byte(input), 0644)
+	if err != nil {
+		printError(5)
+		return err
+	}
+	return err
+
+}
