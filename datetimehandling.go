@@ -2,12 +2,26 @@ package main
 
 import (
 	"regexp"
+	"strings"
 	"time"
 )
 
 var dateTimeInFmt = regexp.MustCompile(`(D|T12|T24)\((\d.*)\)`)
 
 const inputLayout = "2006-01-02T15:04Z07:00"
+
+func locateDateTime(input string) string {
+
+	dateTimeList := dateTimeInFmt.FindAllString(input, -1)
+
+	for _, val := range dateTimeList {
+		dateTime := convertDateTime(val)
+		input = strings.ReplaceAll(input, val, dateTime)
+
+	}
+
+	return input
+}
 
 func convertDateTime(input string) string {
 
