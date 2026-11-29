@@ -2,6 +2,7 @@ package main
 
 import (
 	// "errors"
+	"fmt"
 	"os"
 	"strings"
 )
@@ -19,21 +20,35 @@ func run(args []string) int {
 	}
 
 	inputFile := strings.TrimSpace(args[0])
-	outputFile := strings.TrimSpace(args[1])
+	// outputFile := strings.TrimSpace(args[1])
 	airportFile := strings.TrimSpace(args[2])
 
 	// checks if both input file and airport file exist
-	if isNotFileExist(inputFile) {
-		printError(1)
-		return 1
-	}
+	// if isNotFileExist(inputFile) {
+	// 	printError(1)
+	// 	return 1
+	// }
 
 	if isNotFileExist(airportFile) {
 		printError(4)
 		return 1
 	}
 
-	airportInfoMap := createAirportMap(airportFile)
+	airportInfoMap, err := createAirportMap(airportFile)
+	if err != nil {
+		printError(3)
+		return 1
+	}
+
+	inputString, err := readInputString(inputFile)
+	if err != nil {
+		return 1
+	}
+	inputString = extraLineConvert(inputString)
+	inputString = locateDateTime(inputString)
+	inputString = locateAirportCode(inputString, airportInfoMap)
+
+	fmt.Println(inputString)
 
 	return 0
 }
@@ -58,6 +73,7 @@ func printError(argNo int) {
 	error5 := "Output file error.\n"
 	error6 := "Error in writing to output file.\n"
 	error7 := "Error in reading to csv file.\n"
+	error8 := "Error in reading input file.\n"
 
 	var errMessage string
 
@@ -76,6 +92,8 @@ func printError(argNo int) {
 		errMessage = error6
 	case 7:
 		errMessage = error7
+	case 8:
+		errMessage = error8
 	}
 
 	os.Stderr.WriteString(errMessage)
