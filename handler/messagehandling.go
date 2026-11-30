@@ -2,6 +2,7 @@ package handler
 
 import "os"
 
+// Prints the help text using either Stdout or Stderr depending on the case.
 func Help(helpNo int) {
 	helpString := "itinerary usage:\ngo run . ./input.txt ./output.txt ./airport-lookup.csv\n"
 
@@ -13,16 +14,15 @@ func Help(helpNo int) {
 	}
 }
 
+
+// Prints error messages.
 func Error(argNo int) {
 
 	error1 := "Input not found.\n"
-	error2 := "Airport lookup not found.\n"
-	error3 := "Airport lookup malformed.\n"
-	error4 := "Airport file not found.\n"
-	error5 := "Output file error.\n"
-	error6 := "Error in writing to output file.\n"
-	error7 := "Error in reading to csv file.\n"
-	error8 := "Error in reading input file.\n"
+	error2 := "Airport lookup malformed.\n"
+	error3 := "Airport file not found.\n"
+	error4 := "Error in writing to output file.\n"
+	error5 := "Error in reading input file.\n"
 
 	var errMessage string
 
@@ -37,12 +37,6 @@ func Error(argNo int) {
 		errMessage = error4
 	case 5:
 		errMessage = error5
-	case 6:
-		errMessage = error6
-	case 7:
-		errMessage = error7
-	case 8:
-		errMessage = error8
 	}
 
 	os.Stderr.WriteString(errMessage)

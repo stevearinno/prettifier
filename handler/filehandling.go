@@ -1,12 +1,16 @@
+//Package handler handles files, messages (help and error) and progress bar display.
 package handler
 
 import (
 	"io"
 	"os"
+	"regexp"
 )
 
-var colorFmt = regexp.MustCompile('\\033\[\d{1,2};?\d?m')
+// colorFmt is the format for color codes included for the terminal output formatting.
+var colorFmt = regexp.MustCompile(`\033\[\d{1,2}(?:;\d{1,2})?m`)
 
+// Reads the content of the input file and return the content as a string.
 func InputFile(inputFile string) (string, error) {
 
 	var inputStr string
@@ -21,7 +25,7 @@ func InputFile(inputFile string) (string, error) {
 	inputByte, err := io.ReadAll(inFile)
 
 	if err != nil {
-		Error(8)
+		Error(5)
 		return inputStr, err
 	}
 
@@ -30,11 +34,15 @@ func InputFile(inputFile string) (string, error) {
 
 }
 
+// Creates an output file and writes the input string to the file.
+// It returns the error code.
 func OutputFile(outputFile, input string) error {
+
+	input = colorFmt.ReplaceAllLiteralString(input, "")
 
 	err := os.WriteFile(outputFile, []byte(input), 0644)
 	if err != nil {
-		Error(5)
+		Error(4)
 		return err
 	}
 	return err
