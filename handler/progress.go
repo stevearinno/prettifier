@@ -27,7 +27,7 @@ func progressBar(iteration, endJob, total int, prefix, suffix string, errFlag bo
 		5: " | Printing output...         ",
 		6: " | Displaying data...         ",
 	}
-	length := 50
+	length := 20
 	fill := "━"
 	percent := float64(iteration) / float64(total) * 100
 	filledLength := int(length * iteration / total)
@@ -59,8 +59,8 @@ func progressBar(iteration, endJob, total int, prefix, suffix string, errFlag bo
 	}
 
 	bar := "\033[31m" + strings.Repeat(fill, filledLength) + "\033[0m" + end + strings.Repeat("·", (length-filledLength))
-	fmt.Printf("\r%s [%s ] %.3g%% %s", prefix, bar, percent, suffix)
-	if iteration == total || iteration == endJob && errFlag {
+	fmt.Printf("\r\033[2K%s [%s ] %.3g%% %s", prefix, bar, percent, suffix)
+	if iteration == total || errFlag {
 		fmt.Println()
 	}
 }
