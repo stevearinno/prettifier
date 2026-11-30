@@ -53,14 +53,29 @@ func AirportMap(airportFile string) (map[string]AirportInfo, error) {
 			for i, val := range row {
 				switch val {
 				case "name":
+					if nameIdx != -1 {
+						return AirportList, errors.New("malformed list")
+					}
 					nameIdx = i
 				case "municipality":
+					if munIdx != -1 {
+						return AirportList, errors.New("malformed list")
+					}
 					munIdx = i
 				case "coordinates":
+					if coordIdx != -1 {
+						return AirportList, errors.New("malformed list")
+					}
 					coordIdx = i
 				case "icao_code":
+					if icaoIdx != -1 {
+						return AirportList, errors.New("malformed list")
+					}
 					icaoIdx = i
 				case "iata_code":
+					if iataIdx != -1 {
+						return AirportList, errors.New("malformed list")
+					}
 					iataIdx = i
 				case "iso_country":
 					continue

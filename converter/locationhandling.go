@@ -33,16 +33,16 @@ func Location(text string, airportInfoMap map[string]AirportInfo) string {
 func locationFormatter(s string, airportInfoMap map[string]AirportInfo) string {
 
 	if airportInfoMap == nil {
-		return s
+		return colorInvalid + s + colorReset
 	}
 
 	airportData, ok := airportInfoMap[s]
 	if !ok {
-		return s
+		return colorInvalid + s + colorReset
 	}
 
 	if strings.HasPrefix(s, "*") {
-		return airportData.municipality
+		return colorCity + airportData.municipality +colorReset
 	}
-	return airportData.name
+	return colorAirport + airportData.name+ colorReset
 }

@@ -5,6 +5,8 @@ import (
 	"os"
 )
 
+var colorFmt = regexp.MustCompile('\\033\[\d{1,2};?\d?m')
+
 func InputFile(inputFile string) (string, error) {
 
 	var inputStr string

@@ -16,6 +16,16 @@ import (
 // dateTimeInFmt is the date and time input format used to identify the desired format.
 var dateTimeInFmt = regexp.MustCompile(`(D|T12|T24)\((\d.*)\)`)
 
+const (
+	colorReset = "\033[0m"
+	colorAirport = "\033[36;1m"
+	colorCity = "\033[32;1m"
+	colorDate = "\033[34m"
+	colorTime = "\033[33m"
+	colorZone = "\033[35m"
+	colorInvalid = "\033[31;9m"
+)
+
 // inputLayout is the standard layout to be recognized by the time standard function.
 const inputLayout = "2006-01-02T15:04Z07:00"
 
@@ -46,7 +56,7 @@ func dateTimeFormatter(s string) string {
 	dateTimeFields := dateTimeInFmt.FindStringSubmatch(s)
 
 	if len(dateTimeFields) != 3 {
-		return s
+		return colorInvalid + s + colorReset
 	}
 
 	indicator := dateTimeFields[1]
@@ -54,23 +64,23 @@ func dateTimeFormatter(s string) string {
 
 	layout, ok := formatsMap[indicator]
 	if !ok {
-		return s
+		return colorInvalid + s + colorReset
 	}
 
 	parsedTime, err := time.Parse(inputLayout, dateTime)
 
 	if err != nil {
-		return s
+		return colorInvalid + s + colorReset
 	}
 
 	if indicator == "D" {
-		return parsedTime.Format(layout)
+		return colorDate + parsedTime.Format(layout) + colorReset
 	}
 
 	time := parsedTime.Format(layout)
 	timeZone := parsedTime.Format("-07:00")
 
 	// how about if the format is wrong?
-	return time + " (" + timeZone + ")"
+	return colorTime + time + colorReset + colorZone + " (" + timeZone + ")" + colorReset
 
 }
