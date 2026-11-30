@@ -10,9 +10,9 @@ import (
 
 // AirportInfo is a struct containing the airport name, municipality, and the coordinates.
 type AirportInfo struct {
-	name         string
-	municipality string
-	coordinates  string
+	Name         string
+	Municipality string
+	Coordinates  string
 }
 
 // Converts csv file of airport info into map data structure.

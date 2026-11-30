@@ -42,7 +42,7 @@ func locationFormatter(s string, airportInfoMap map[string]AirportInfo) string {
 	}
 
 	if strings.HasPrefix(s, "*") {
-		return colorCity + airportData.municipality +colorReset
+		return colorCity + airportData.Municipality +colorReset
 	}
-	return colorAirport + airportData.name+ colorReset
+	return colorAirport + airportData.Name+ colorReset
 }
