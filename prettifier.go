@@ -11,6 +11,8 @@ import (
 
 func run(args []string) int {
 
+	fmt.Print("\033[H\033[2J")
+
 	errFlag := false
 
 	if len(args) == 1 && strings.TrimSpace(args[0]) == "-h" {
