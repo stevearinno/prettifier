@@ -1,36 +1,42 @@
 package handler
 
 import (
-	"strings"
 	"fmt"
+	"strings"
 	"time"
 )
 
 // Displays progress bar in the terminal window.
-func ProgressDisplay() {
-	 totalJobs := 10
-	for i := 0; i < totalJobs; i++{
-		time.Sleep(500 * time.Millisecond)
-		progressBar(i+1, totalJobs, "Progress", "Complete")
+func ProgressDisplay(startJob, endJob int, errFlag bool) {
+	totalJobs := 100
+	for i := startJob; i < endJob; i++ {
+		time.Sleep(100 * time.Millisecond)
+		progressBar(i+1, endJob, totalJobs, "Progress", "Complete", errFlag)
 	}
 }
 
-func progressBar(iteration, total int, prefix, suffix string) {
+func progressBar(iteration, endJob, total int, prefix, suffix string, errFlag bool) {
 	loadingText := map[int]string{
-		1 : " | Reading input...        ",
-		2 : " | Loading airport info... ",
-		3 : " | Checking data...        ",
-		4 : " | Printing output...      ",
-		5 : " | Displaying data...      ",
+		1: " | Checking input arguments...",
+		2: " | Reading input...           ",
+		3: " | Loading airport info...    ",
+		4: " | Checking data...           ",
+		5: " | Printing output...         ",
+		6: " | Displaying data...         ",
 	}
 	length := 50
 	fill := "━"
-	percent := float64(iteration) / float64(total) *100
-	filledLength := int(length * iteration/total)
+	percent := float64(iteration) / float64(total) * 100
+	filledLength := int(length * iteration / total)
 	end := "🛩️"
 
-	if iteration == total {
-		end = "🛩️"
+	if iteration == endJob {
+		if errFlag {
+			end = "💥"
+		} else {
+			end = "🛩️"
+
+		}
 	}
 
 	dataPart := 100
@@ -43,13 +49,15 @@ func progressBar(iteration, total int, prefix, suffix string) {
 		suffix = suffix + loadingText[3]
 	case percent >= float64(dataPart/len(loadingText)*3) && percent < float64(dataPart/len(loadingText)*4):
 		suffix = suffix + loadingText[4]
-	case percent <= float64(dataPart/len(loadingText)*5):
+	case percent >= float64(dataPart/len(loadingText)*4) && percent < float64(dataPart/len(loadingText)*5):
 		suffix = suffix + loadingText[5]
+	case percent >= float64(dataPart/len(loadingText)*5):
+		suffix = suffix + loadingText[6]
 	}
 
 	bar := "\033[31m" + strings.Repeat(fill, filledLength) + "\033[0m" + end + strings.Repeat("·", (length-filledLength))
 	fmt.Printf("\r%s [%s ] %.3g%% %s", prefix, bar, percent, suffix)
-	if iteration == total {
+	if iteration == total || iteration == endJob && errFlag {
 		fmt.Println()
 	}
 }

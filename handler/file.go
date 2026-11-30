@@ -1,4 +1,4 @@
-//Package handler handles files, messages (help and error) and progress bar display.
+// Package handler handles files, messages (help and error) and progress bar display.
 package handler
 
 import (
@@ -15,8 +15,11 @@ func InputFile(inputFile string) (string, error) {
 
 	var inputStr string
 
+	ProgressDisplay(15, 30, false)
+
 	inFile, err := os.Open(inputFile)
 	if err != nil {
+		ProgressDisplay(30, 31, true)
 		Error(1)
 		return inputStr, err
 	}
@@ -25,6 +28,7 @@ func InputFile(inputFile string) (string, error) {
 	inputByte, err := io.ReadAll(inFile)
 
 	if err != nil {
+		ProgressDisplay(30, 31, true)
 		Error(5)
 		return inputStr, err
 	}
@@ -40,8 +44,11 @@ func OutputFile(outputFile, input string) error {
 
 	input = colorFmt.ReplaceAllLiteralString(input, "")
 
+	ProgressDisplay(63, 78, false)
+
 	err := os.WriteFile(outputFile, []byte(input), 0644)
 	if err != nil {
+		ProgressDisplay(79, 79, true)
 		Error(4)
 		return err
 	}

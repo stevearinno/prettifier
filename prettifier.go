@@ -9,15 +9,19 @@ import (
 	"strings"
 )
 
-
 func run(args []string) int {
+
+	errFlag := false
 
 	if len(args) == 1 && strings.TrimSpace(args[0]) == "-h" {
 		handler.Help(1)
 		return 0
 	}
+	handler.ProgressDisplay(0, 14, errFlag)
 
 	if len(args) != 3 {
+		errFlag = true
+		handler.ProgressDisplay(14, 15, errFlag)
 		handler.Help(2)
 		return 1
 	}
@@ -26,19 +30,27 @@ func run(args []string) int {
 	outputFile := strings.TrimSpace(args[1])
 	airportFile := strings.TrimSpace(args[2])
 
-	if isNotFileExist(airportFile) {
-		handler.Error(4)
+	inputString, err := handler.InputFile(inputFile)
+	if err != nil {
 		return 1
 	}
 
-	airportInfoMap, err := converter.AirportMap(airportFile)
-	if err != nil {
+	handler.ProgressDisplay(30, 46, errFlag)
+
+	if isNotFileExist(airportFile) {
+		errFlag = true
+		handler.ProgressDisplay(46, 47, errFlag)
 		handler.Error(3)
 		return 1
 	}
 
-	inputString, err := handler.InputFile(inputFile)
+	handler.ProgressDisplay(46, 62, errFlag)
+
+	airportInfoMap, err := converter.AirportMap(airportFile)
 	if err != nil {
+		errFlag = true
+		handler.ProgressDisplay(62, 63, errFlag)
+		handler.Error(2)
 		return 1
 	}
 
@@ -51,8 +63,7 @@ func run(args []string) int {
 		return 1
 	}
 
-	handler.ProgressDisplay()
-	
+	handler.ProgressDisplay(78, 100, errFlag)
 
 	fmt.Println(outputString)
 
