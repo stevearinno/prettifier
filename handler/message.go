@@ -14,7 +14,6 @@ func Help(helpNo int) {
 	}
 }
 
-
 // Prints error messages.
 func Error(argNo int) {
 
@@ -37,6 +36,8 @@ func Error(argNo int) {
 		errMessage = error4
 	case 5:
 		errMessage = error5
+	default:
+		errMessage = ""
 	}
 
 	os.Stderr.WriteString(errMessage)
