@@ -21,11 +21,11 @@ func ProgressDisplay(startJob, endJob int, errFlag bool) {
 func progressBar(iteration, endJob, total int, prefix, suffix string, errFlag bool) {
 	loadingText := map[int]string{
 		1: " | Checking input arguments...",
-		2: " | Reading input...           ",
-		3: " | Loading airport info...    ",
-		4: " | Checking data...           ",
-		5: " | Printing output...         ",
-		6: " | Displaying data...         ",
+		2: " | Reading input...",
+		3: " | Loading airport info...",
+		4: " | Checking data...",
+		5: " | Printing output...",
+		6: " | Displaying data...",
 	}
 	length := 20
 	fill := "━"
