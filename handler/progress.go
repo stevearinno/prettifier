@@ -8,6 +8,9 @@ import (
 
 // Displays progress bar in the terminal window.
 func ProgressDisplay(startJob, endJob int, errFlag bool) {
+	if startJob > endJob {
+		startJob, endJob = endJob, startJob
+	}
 	totalJobs := 100
 	for i := startJob; i < endJob; i++ {
 		time.Sleep(100 * time.Millisecond)
