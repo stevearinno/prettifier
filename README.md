@@ -30,7 +30,7 @@ Through Gitea:
 ```bash
 git clone https://gitea.kood.tech/stefanuswirdatmadja/prettifier.git
 cd prettifier
-go build -o prettifier .
+go build -o prettifier
 ```
 
 Through Github:
@@ -50,10 +50,9 @@ go run . ./input.txt ./output.txt ./airport-lookup.csv
 
 ### Flags
 
--``-h``: Displays the usage information
+``-h``: Displays the usage information
 
 ```bash
-# Standard run
 go run . ./input.txt ./output.txt ./airport-lookup.csv
 ```
 
