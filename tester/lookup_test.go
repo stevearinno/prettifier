@@ -74,7 +74,7 @@ func TestAirportMap(t *testing.T) {
 
 			gotMap, gotErr := converter.AirportMap("testAirport.csv")
 			if (gotErr != nil) != tc.wantErr {
-				t.Errorf("AirportMap() error = %v, wantErr %v", gotErr, tc.wantErr)
+				t.Fatalf("AirportMap() error = %v, wantErr %v", gotErr, tc.wantErr)
 			}
 
 			if !tc.wantErr && !reflect.DeepEqual(gotMap, tc.wantMap) {
