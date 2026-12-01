@@ -7,6 +7,81 @@ import (
 	"testing"
 )
 
+func TestHelp(t *testing.T) {
+
+	const helpMessage = "itinerary usage:\ngo run . ./input.txt ./output.txt ./airport-lookup.csv\n"
+	testCases := []struct {
+		name       string
+		helpNo     int
+		wantStdout string
+		wantStderr string
+	}{
+		{
+			name:       "HelpNo 1 writes to stdout",
+			helpNo:     1,
+			wantStdout: helpMessage,
+			wantStderr: "",
+		},
+		{
+			name:       "HelpNo 2 writes to stderr",
+			helpNo:     2,
+			wantStdout: "",
+			wantStderr: helpMessage,
+		},
+		{
+			name:       "Unknown HelpNo writes nothing",
+			helpNo:     99,
+			wantStdout: "",
+			wantStderr: "",
+		},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			rOut, wOut, err := os.Pipe()
+			if err != nil {
+				t.Fatalf("failed creating stdout pipe: %v", err)
+			}
+
+			rErr, wErr, err := os.Pipe()
+			if err != nil {
+				t.Fatalf("failed creating stderr pipe: %v", err)
+			}
+
+			os.Stdout = wOut
+			os.Stderr = wErr
+
+			handler.Help(tc.helpNo)
+
+			if err := wOut.Close(); err != nil {
+				t.Fatalf("failed closing the write end of the Stdout pipe: %v", err)
+			}
+			if err := wErr.Close(); err != nil {
+				t.Fatalf("failed closing the write end of the Stderr pipe: %v", err)
+			}
+
+			outBytes, err := io.ReadAll(rOut)
+			if err != nil {
+				t.Fatalf("failed reading captured stdout: %v", err)
+			}
+			_ = rOut.Close()
+			errBytes, err := io.ReadAll(rErr)
+			if err != nil {
+				t.Fatalf("failed reading captured stderr: %v", err)
+			}
+			_ = rErr.Close()
+
+			if gotOut := string(outBytes); gotOut != tc.wantStdout {
+				t.Errorf("Help(%d) = %v, want %v", tc.helpNo, gotOut, tc.wantStdout)
+			}
+
+			if gotErr := string(errBytes); gotErr != tc.wantStderr {
+				t.Errorf("Help(%d) = %v, want %v", tc.helpNo, gotErr, tc.wantStderr)
+			}
+		})
+	}
+}
+
 func TestError(t *testing.T) {
 
 	testCases := []struct {
