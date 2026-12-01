@@ -59,11 +59,6 @@ func TestAirportMap(t *testing.T) {
 		},
 	}
 
-	origDir, err := os.Getwd()
-	if err != nil {
-		t.Fatalf("failed obtaining working directory: %v", err)
-	}
-
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			dir := t.TempDir()
@@ -76,12 +71,6 @@ func TestAirportMap(t *testing.T) {
 			if err := os.Chdir(dir); err != nil {
 				t.Fatalf("failed changing directory: %v", err)
 			}
-
-			t.Cleanup(func() {
-				if err := os.Chdir(origDir); err != nil {
-					t.Fatalf("failed changing to original directory: %v", err)
-				}
-			})
 
 			gotMap, gotErr := converter.AirportMap("testAirport.csv")
 			if (gotErr != nil) != tc.wantErr {
