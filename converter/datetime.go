@@ -17,12 +17,12 @@ import (
 var dateTimeInFmt = regexp.MustCompile(`(D|T12|T24)\((\d.*)\)`)
 
 const (
-	colorReset = "\033[0m"
+	colorReset   = "\033[0m"
 	colorAirport = "\033[36;1m"
-	colorCity = "\033[32;1m"
-	colorDate = "\033[34m"
-	colorTime = "\033[33m"
-	colorZone = "\033[35m"
+	colorCity    = "\033[32;1m"
+	colorDate    = "\033[34m"
+	colorTime    = "\033[33m"
+	colorZone    = "\033[35m"
 	colorInvalid = "\033[31;9m"
 )
 
