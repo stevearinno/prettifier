@@ -37,7 +37,7 @@ func Error(argNo int) {
 	case 5:
 		errMessage = error5
 	default:
-		errMessage = ""
+		errMessage = "error code not available\n"
 	}
 
 	os.Stderr.WriteString(errMessage)
