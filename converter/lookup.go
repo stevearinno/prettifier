@@ -29,8 +29,8 @@ func AirportMap(airportFile string) (map[string]AirportInfo, error) {
 
 	csvReader := csv.NewReader(airFile)
 
-	nameIdx, munIdx, coordIdx, icaoIdx, iataIdx := -1, -1, -1, -1, -1
-	var fName, fMuni, fICAO, fIATA, fCoord string
+	nameIdx, isoIdx, munIdx, coordIdx, icaoIdx, iataIdx := -1, -1, -1, -1, -1, -1
+	var fName, fIso, fMuni, fICAO, fIATA, fCoord string
 	rowNo := 0
 
 	for {
@@ -78,7 +78,10 @@ func AirportMap(airportFile string) (map[string]AirportInfo, error) {
 					}
 					iataIdx = i
 				case "iso_country":
-					continue
+					if isoIdx != -1 {
+						return AirportList, errors.New("malformed list")
+					}
+					isoIdx = i
 				default:
 					return AirportList, errors.New("malformed list")
 				}
@@ -88,13 +91,14 @@ func AirportMap(airportFile string) (map[string]AirportInfo, error) {
 		}
 
 		fName = row[nameIdx]
+		fIso = row[isoIdx]
 		fMuni = row[munIdx]
 		fICAO = row[icaoIdx]
 		fIATA = row[iataIdx]
 		fCoord = row[coordIdx]
 
 		// checks if some fields are empty
-		if strings.TrimSpace(fName) == "" || strings.TrimSpace(fMuni) == "" || strings.TrimSpace(fICAO) == "" || strings.TrimSpace(fIATA) == "" || strings.TrimSpace(fCoord) == "" {
+		if strings.TrimSpace(fName) == "" || strings.TrimSpace(fMuni) == "" || strings.TrimSpace(fICAO) == "" || strings.TrimSpace(fIATA) == "" || strings.TrimSpace(fCoord) == "" || strings.TrimSpace(fIso) == "" {
 			return AirportList, errors.New("malformed list")
 		}
 
