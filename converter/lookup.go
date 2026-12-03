@@ -35,7 +35,8 @@ func AirportMap(airportFile string) (map[string]AirportInfo, error) {
 
 	for {
 		row, csvRowErr := csvReader.Read()
-		if csvRowErr == io.EOF {
+
+		if csvRowErr == io.EOF && rowNo != 0 {
 			break
 		}
 		if csvRowErr != nil {
