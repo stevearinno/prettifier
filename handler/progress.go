@@ -13,7 +13,7 @@ func ProgressDisplay(startJob, endJob int, errFlag bool) {
 	}
 	totalJobs := 100
 	for i := startJob; i < endJob; i++ {
-		time.Sleep(100 * time.Millisecond)
+		time.Sleep(50 * time.Millisecond)
 		progressBar(i+1, endJob, totalJobs, "Progress", "Complete", errFlag)
 	}
 }
