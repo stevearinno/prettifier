@@ -14,7 +14,7 @@ import (
 )
 
 // dateTimeInFmt is the date and time input format used to identify the desired format.
-var dateTimeInFmt = regexp.MustCompile(`(D|T12|T24)\((\d.*)\)`)
+var dateTimeInFmt = regexp.MustCompile(`(D|T12|T24)\((\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2}))\)`)
 
 const (
 	colorReset   = "\033[0m"
