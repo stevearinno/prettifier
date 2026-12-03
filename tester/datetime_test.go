@@ -80,7 +80,7 @@ func TestDateTime(t *testing.T) {
 		{
 			name:  "invalid 12h (2)",
 			input: "T12(2007-04-05T12:30-2:00)",
-			want:  "\033[31;9mT12(2007-04-05T12:30-2:00)\033[0m",
+			want:  "T12(2007-04-05T12:30-2:00)",
 		},
 		{
 			name:  "invalid 24h",

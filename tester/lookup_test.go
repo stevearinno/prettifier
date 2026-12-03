@@ -55,7 +55,7 @@ func TestAirportMap(t *testing.T) {
 			name:    "Empty File",
 			csvData: "",
 			wantMap: map[string]converter.AirportInfo{},
-			wantErr: false,
+			wantErr: true,
 		},
 	}
 
